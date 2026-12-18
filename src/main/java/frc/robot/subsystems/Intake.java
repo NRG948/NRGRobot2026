@@ -7,7 +7,7 @@
  
 package frc.robot.subsystems;
 
-import static com.nrg948.actuator.MotorDirection.CLOCKWISE_POSITIVE;
+import static com.nrg948.actuator.MotorDirection.COUNTER_CLOCKWISE_POSITIVE;
 import static com.nrg948.actuator.MotorIdleMode.COAST;
 import static frc.robot.Constants.RobotConstants.CANID.INTAKE_FOLLOWER_ID;
 import static frc.robot.Constants.RobotConstants.CANID.INTAKE_ID;
@@ -47,7 +47,7 @@ public final class Intake extends SubsystemBase implements ActiveSubsystem {
   private static final Motors MOTOR =
       RobotPreferences.ROBOT_TYPE.selectOrDefault(
           Map.of(
-              RobotSelector.CompetitionRobot2026, Motors.KrakenX60,
+              RobotSelector.CompetitionRobot2026, Motors.Falcon500,
               RobotSelector.PracticeRobot2026, Motors.KrakenX60),
           Motors.NullMotor);
 
@@ -56,7 +56,7 @@ public final class Intake extends SubsystemBase implements ActiveSubsystem {
   private static final double METERS_PER_REVOLUTION = (WHEEL_DIAMETER * Math.PI) / GEAR_RATIO;
 
   private static final MotorConfig MOTOR_CONFIG =
-      new MotorConfig(CLOCKWISE_POSITIVE, COAST, METERS_PER_REVOLUTION);
+      new MotorConfig(COUNTER_CLOCKWISE_POSITIVE, COAST, METERS_PER_REVOLUTION);
   private static final MotorCurrentConfig CURRENT_CONFIG = new MotorCurrentConfig(40, 90, true);
 
   @DashboardTextDisplay(title = "Max Velocity (m/s)", column = 0, row = 4, width = 2, height = 1)
